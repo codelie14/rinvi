@@ -1,0 +1,48 @@
+Metadata-Version: 2.4
+Name: rinvi
+Version: 1.0.0
+Summary: Reconnaissance Intelligente et Vision par IA - Object Detection Application
+Author: RINVI Team
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Education
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Classifier: Topic :: Scientific/Engineering :: Image Recognition
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: torch>=2.0.0
+Requires-Dist: torchvision>=0.15.0
+Requires-Dist: opencv-python>=4.5.0
+Requires-Dist: ultralytics>=8.0.0
+Requires-Dist: onnxruntime>=1.14.0
+Requires-Dist: streamlit>=1.20.0
+Requires-Dist: numpy>=1.22.0
+Requires-Dist: Pillow>=9.0.0
+Requires-Dist: matplotlib>=3.5.0
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# RINVI - Reconnaissance Intelligente et Vision par IA
+
+RINVI is an intelligent object detection application based on computer vision and artificial intelligence. It uses state-of-the-art YOLOv8 models to detect objects in images and videos in real-time.
+
+## Features
+
+- Real-time object detection using YOLOv8
+- Support for image and video analysis
+- Web interface with Streamlit
+- Command-line interface for automation
+- Optimized for integrated GPUs (AMD Radeon Vega)
