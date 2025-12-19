@@ -8,10 +8,14 @@ import numpy as np
 from PIL import Image
 import os
 import sys
-import os
+import logging
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from rinvi.config import DEFAULT_MODEL, MODELS_DIR, CONFIDENCE_THRESHOLD
+
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 class RinviDetector:
@@ -29,7 +33,7 @@ class RinviDetector:
             model_path = os.path.join(MODELS_DIR, DEFAULT_MODEL)
             if not os.path.exists(model_path):
                 # Download the model using ultralytics
-                print(f"Downloading {DEFAULT_MODEL}...")
+                logger.info(f"Downloading {DEFAULT_MODEL}...")
                 self.model = YOLO(DEFAULT_MODEL)
                 # Save to models directory
                 os.makedirs(MODELS_DIR, exist_ok=True)
@@ -40,7 +44,7 @@ class RinviDetector:
             self.model = YOLO(model_path)
             
         self.device = 'cuda' if torch.cuda.is_available() else 'cpu'
-        print(f"Using device: {self.device}")
+        logger.info(f"Using device: {self.device}")
         self.model.to(self.device)
         
     def detect_image(self, image_path, conf_threshold=CONFIDENCE_THRESHOLD):
@@ -135,7 +139,7 @@ class RinviDetector:
                     
             frame_count += 1
             if frame_count % 30 == 0:
-                print(f"Processed {frame_count} frames...")
+                logger.info(f"Processed {frame_count} frames...")
         
         # Clean up
         cap.release()
@@ -143,7 +147,7 @@ class RinviDetector:
             out.release()
         cv2.destroyAllWindows()
         
-        print(f"Video processing completed. Total frames: {frame_count}")
+        logger.info(f"Video processing completed. Total frames: {frame_count}")
 
 
 def load_image(image_path):
@@ -171,4 +175,4 @@ def save_image(image, output_path):
         output_path (str): Path to save the image
     """
     cv2.imwrite(output_path, image)
-    print(f"Image saved to: {output_path}")
+    logger.info(f"Image saved to: {output_path}")

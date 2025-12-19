@@ -8,11 +8,16 @@ from PIL import Image
 import tempfile
 import os
 import sys
-import os
+import logging
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from rinvi.core import RinviDetector
 from rinvi.config import CONFIDENCE_THRESHOLD, ASSETS_DIR
+from rinvi.model_utils import list_available_models, get_model_info
+
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 def load_logo():
@@ -77,6 +82,26 @@ def main():
         "Detection Mode",
         ["Single Image", "Video File", "Real-time (Webcam)"]
     )
+    
+    # Model information
+    if st.sidebar.checkbox("Show Model Info"):
+        try:
+            model_info = get_model_info(selected_model)
+            st.sidebar.subheader("Model Information")
+            for key, value in model_info.items():
+                st.sidebar.write(f"{key}: {value}")
+        except Exception as e:
+            st.sidebar.error(f"Error getting model info: {e}")
+    
+    # Available models
+    if st.sidebar.checkbox("Show Available Models"):
+        try:
+            available_models = list_available_models()
+            st.sidebar.subheader("Available Models")
+            for model in available_models:
+                st.sidebar.write(f"- {model}")
+        except Exception as e:
+            st.sidebar.error(f"Error listing models: {e}")
     
     # Main content
     st.header("Object Detection")

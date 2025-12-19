@@ -1,9 +1,11 @@
 README.md
 setup.py
 src/rinvi/__init__.py
+src/rinvi/batch_processor.py
 src/rinvi/cli.py
 src/rinvi/config.py
 src/rinvi/core.py
+src/rinvi/model_utils.py
 src/rinvi/webapp.py
 src/rinvi.egg-info/PKG-INFO
 src/rinvi.egg-info/SOURCES.txt

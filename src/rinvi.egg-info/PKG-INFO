@@ -46,3 +46,5 @@ RINVI is an intelligent object detection application based on computer vision an
 - Web interface with Streamlit
 - Command-line interface for automation
 - Optimized for integrated GPUs (AMD Radeon Vega)
+- Adjustable confidence thresholds
+- Real-time webcam detection
